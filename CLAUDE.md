@@ -136,3 +136,5 @@ Makefile injects the version into the binary (`-ldflags`) and the image tags.
 - macOS uses Colima: only `$HOME` is shared with the VM, so never bind-mount
   `mktemp` paths (`/var/folders`); scripts use `$ROOT/.tmp/`.
 - macOS: bash 3.2 and GNU make 3.81 — no `sed -i`, no make 4 features.
+
+**Makefile help:** `make help` (the default goal) of the Makefile is self-documented: it lists the targets by section and the overridable variables, read from the `## Description` comments. Put `## Description` on the line of a new target (`##@ Name` starts a section) and on the line above a new overridable `VAR ?= value` (on the same line the comment adds spaces to the value); plain explanations use a single `#`.

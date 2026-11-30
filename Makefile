@@ -14,10 +14,13 @@ MODULE       := github.com/aeciopires/docker-hub-image-statistics
 VERSION      := $(shell tr -d ' \n\r' < VERSION)
 COMMIT       := $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)
 BUILD_DATE   := $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
+## Docker image repository
 IMAGE        ?= aeciopires/$(APP)
+## Platforms of the multi-arch image
 PLATFORMS    ?= linux/amd64,linux/arm64
 BIN_DIR      := bin
 DIST_DIR     := dist
+## Minimum total test coverage (percent)
 COVERAGE_MIN ?= 90
 COVER_FILE   := coverage.out
 CHART_DIR    := charts/$(APP)
@@ -27,15 +30,25 @@ COMPOSE_FULL := $(COMPOSE) -f $(COMPOSE_DIR)/compose.observability.yaml
 MISE         := mise exec --
 GO           := $(MISE) go
 UNAME_S      := $(shell uname -s)
+## CPUs of the Colima VM (macOS)
 COLIMA_CPU   ?= 4
+## Memory (GiB) of the Colima VM (macOS)
 COLIMA_MEMORY ?= 8
+## Disk (GiB) of the Colima VM (macOS)
 COLIMA_DISK  ?= 60
+## Config file used by the local run when it exists
 CONFIG       ?= config.yaml
+## Name of the local kind cluster
 KIND_CLUSTER ?= dhis
+## kind cluster config file
 KIND_CONFIG  ?= deploy/kind/kind-config.yaml
+## kubectl/Helm context of the kind cluster
 KUBE_CONTEXT ?= kind-$(KIND_CLUSTER)
+## Kubernetes namespace of the release
 K8S_NAMESPACE ?= dhis
+## Helm release name
 HELM_RELEASE ?= dhis
+## Helm values file used in kind
 HELM_VALUES  ?= deploy/kind/values.yaml
 HELM         := $(MISE) helm --kube-context $(KUBE_CONTEXT) -n $(K8S_NAMESPACE)
 KUBECTL      := $(MISE) kubectl --context $(KUBE_CONTEXT) -n $(K8S_NAMESPACE)
@@ -52,10 +65,19 @@ export IMAGE
 export COMMIT
 export BUILD_DATE
 
+# Overridable variables are listed by "make help" when they have a
+# "## Description" line just above the "VAR ?= value" line (a comment on the
+# same line would add spaces to the value). Plain explanations use a single "#".
 .PHONY: help
 help: ## Show this help
 	@printf "\nUsage: make \033[36m<target>\033[0m  (version $(VERSION))\n"
 	@awk 'BEGIN {FS = ":.*##"} /^##@/ {printf "\n\033[1m%s\033[0m\n", substr($$0, 5)} /^[a-zA-Z0-9_.-]+:.*##/ {printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+	@awk '/^## / { desc = substr($$0, 4); next } \
+		/^[A-Z_][A-Z0-9_]* *[?]=/ && desc != "" { n = split($$0, kv, / *[?]= */); def = (n > 1 && kv[2] != "") ? kv[2] : "empty"; \
+			if (def ~ /[$$][(](shell|if) /) def = "computed, see the Makefile"; \
+			if (!found++) printf "\n\033[1mVariables (override with make TARGET VAR=value)\033[0m\n"; \
+			printf "  \033[36m%-15s\033[0m %s (default: %s)\n", kv[1], desc, def } \
+		{ desc = "" }' $(MAKEFILE_LIST)
 	@echo
 
 ##@ Dependencies
