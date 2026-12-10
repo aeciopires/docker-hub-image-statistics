@@ -131,7 +131,11 @@ flowchart LR
     mk -- "--build-arg VERSION / tag" --> img[Docker image tags]
     mk -- "make version-sync" --> chart["Chart.yaml<br/>version + appVersion"]
     chart --> docs[chart README via helm-docs]
+    mk -- "make version-sync" --> samples["docs/api.md and<br/>docs/observability.md samples"]
     v -. "make version-check" .-> ch[CHANGELOG.md entry]
 ```
+
+`make set-version NEW_VERSION=X.Y.Z` writes `VERSION` and runs `make version-sync`. The Makefile reads the
+version through `scripts/version-sync.sh --get`, so a missing or invalid `VERSION` file stops `make`.
 
 Release steps are in [CONTRIBUTING.md](../CONTRIBUTING.md#releasing).

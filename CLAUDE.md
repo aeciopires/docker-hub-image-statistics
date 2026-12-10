@@ -105,9 +105,12 @@ Tools are pinned in `.mise.toml`; the Makefile calls them through `mise exec --`
 
 ## Versioning
 
-`VERSION` is the single source of truth (SemVer). `make version-sync` updates
-`Chart.yaml` (`version`, `appVersion`) and the chart README;
-`make version-check` fails when the chart or `CHANGELOG.md` is out of sync. The
+`VERSION` is the single source of truth (SemVer). `make set-version NEW_VERSION=X.Y.Z`
+writes it and runs `make version-sync`, which updates `Chart.yaml` (`version`,
+`appVersion`), the chart README and the sample JSON of `docs/api.md` and
+`docs/observability.md`; `make version-check` (part of `make check`) fails when the
+chart, `CHANGELOG.md` or those samples are out of sync. The Makefile reads the
+version with `scripts/version-sync.sh --get` (make stops on a missing/invalid file). The
 Makefile injects the version into the binary (`-ldflags`) and the image tags.
 
 ## Gotchas

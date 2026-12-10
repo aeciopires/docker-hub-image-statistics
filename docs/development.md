@@ -71,7 +71,7 @@ for Go 1.27 (see [CLAUDE.md](../CLAUDE.md)).
 
 ```bash
 make test         # unit tests
-make test-race    # with the race detector
+make test-race    # with the race detector (needs gcc; without it, runs without -race and warns)
 make coverage     # fails below 90% (COVERAGE_MIN)
 ```
 

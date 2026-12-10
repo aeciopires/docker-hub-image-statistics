@@ -113,7 +113,7 @@ curl -s 'http://localhost:8080/api/v1/images/library/nginx/history?range=24h&ste
     "collected_at": "2026-11-17T11:14:00Z"
   },
   "status": {"...": "see /api/v1/status"},
-  "version": {"version": "1.0.0", "commit": "abc1234", "date": "2026-11-17T10:00:00Z", "go_version": "go1.27.4"}
+  "version": {"version": "1.0.0", "commit": "abc1234", "date": "2026-11-17T10:00:00Z", "go_version": "go1.27.5"}
 }
 ```
 

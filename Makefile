@@ -11,7 +11,11 @@ SHELL := /usr/bin/env bash
 # ---------------------------------------------------------------------------
 APP          := docker-hub-image-statistics
 MODULE       := github.com/aeciopires/docker-hub-image-statistics
-VERSION      := $(shell tr -d ' \n\r' < VERSION)
+# Validated by scripts/version-sync.sh: a missing or invalid VERSION file stops make.
+VERSION      := $(shell scripts/version-sync.sh --get)
+ifeq ($(strip $(VERSION)),)
+$(error Invalid or missing VERSION file. See scripts/version-sync.sh)
+endif
 COMMIT       := $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)
 BUILD_DATE   := $(shell date -u +%Y-%m-%dT%H:%M:%SZ)
 ## Docker image repository
@@ -105,14 +109,21 @@ colima-status: ## macOS: show the Colima VM status and resources
 	@colima status && colima list
 
 ##@ Version
-.PHONY: version version-sync version-check
+.PHONY: version set-version version-sync version-check
 version: ## Print the version from the VERSION file
 	@echo $(VERSION)
 
-version-sync: ## Propagate VERSION to the Helm chart (version/appVersion) and its README
+## New version for set-version (X.Y.Z, without the "v" prefix)
+NEW_VERSION ?=
+
+set-version: ## Write NEW_VERSION in VERSION, then run version-sync (make set-version NEW_VERSION=X.Y.Z)
+	@test -n "$(NEW_VERSION)" || { echo "usage: make set-version NEW_VERSION=X.Y.Z"; exit 1; }
+	@scripts/version-sync.sh --set "$(NEW_VERSION)"
+
+version-sync: ## Propagate VERSION to the Helm chart (version/appVersion), its README and the sample JSON of the docs
 	@scripts/version-sync.sh
 
-version-check: ## Fail if the chart or CHANGELOG are not in sync with VERSION
+version-check: ## Fail if the chart, CHANGELOG or the sample JSON of the docs are not in sync with VERSION
 	@scripts/version-sync.sh --check
 
 ##@ Development
@@ -149,11 +160,17 @@ reload: ## Reload the configuration of the app started by "make run" (SIGHUP, no
 test: ## Run the unit tests
 	@$(GO) test ./...
 
-test-race: ## Run the unit tests with the race detector
-	@$(GO) test -race ./...
+# The race detector needs cgo, that is, a C compiler such as gcc or clang. "go env
+# CGO_ENABLED" prints 0 without one: then test-race and coverage run without -race and
+# a warning is shown. SET_RACE starts a recipe line and sets the shell variable "race".
+SET_RACE = if [ "$$($(GO) env CGO_ENABLED)" = "1" ]; then race="-race"; else race=""; \
+  echo "[WARN] cgo is disabled (no C compiler such as gcc): running the tests without -race"; fi
+
+test-race: ## Run the unit tests with the race detector (without it and with a warning when there is no C compiler)
+	@$(SET_RACE); $(GO) test $$race ./...
 
 coverage: ## Run the tests and enforce the minimum coverage (COVERAGE_MIN, default 90%)
-	@$(GO) test -race -covermode=atomic -coverprofile=$(COVER_FILE) ./internal/...
+	@$(SET_RACE); $(GO) test $$race -covermode=atomic -coverprofile=$(COVER_FILE) ./internal/...
 	@total="$$($(GO) tool cover -func=$(COVER_FILE) | awk '/^total:/ {sub("%","",$$3); print $$3}')"; \
 	 echo "total coverage: $${total}% (minimum $(COVERAGE_MIN)%)"; \
 	 awk -v t="$$total" -v m="$(COVERAGE_MIN)" 'BEGIN { exit (t + 0 < m + 0) }' || { echo "coverage below $(COVERAGE_MIN)%"; exit 1; }

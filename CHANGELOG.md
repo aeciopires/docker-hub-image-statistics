@@ -19,6 +19,11 @@ binary, the Docker image and the Helm chart (`make version-sync`).
 
 ### Changed
 
+- Version: `make set-version NEW_VERSION=X.Y.Z`; the Makefile validates `VERSION` through
+  `scripts/version-sync.sh --get` (a missing or invalid file stops `make`); `make version-sync`/`version-check`
+  also cover the sample JSON of `docs/api.md` and `docs/observability.md`.
+- `make test-race` and `make coverage` (part of `make check`) run without `-race` (with a warning) when there is no C compiler, instead of failing with
+  "go: -race requires cgo".
 - Go 1.27.4 -> 1.27.5 (`go.mod`, `.mise.toml` and the `golang:1.27.5-trixie` builder image, pinned by digest).
   The `distroless/static-debian13:nonroot` runtime digest was refreshed.
 - Go modules updated (OpenTelemetry 1.48.0, `otelhttp` 0.73.0, `otlploghttp` 0.24.0,
