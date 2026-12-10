@@ -61,12 +61,12 @@ flowchart LR
 | Service | URL | Version |
 | --- | --- | --- |
 | Application | <http://localhost:8080> | this repository |
-| Grafana | <http://localhost:3000> (`admin`/`admin`, anonymous viewer enabled) | 13.3.1 |
+| Grafana | <http://localhost:3000> (`admin`/`admin`, anonymous viewer enabled) | 13.4.0 |
 | Prometheus | <http://localhost:9090> | 3.16.0 |
 | Jaeger UI | <http://localhost:16686> | 2.23.0 |
-| Loki | <http://localhost:3100> | 3.7.10 |
-| Tempo | <http://localhost:3200> | 3.1.1 |
-| OpenTelemetry Collector (contrib) | `localhost:4317`, `localhost:4318` | 0.165.0 |
+| Loki | <http://localhost:3100> | 3.7.11 |
+| Tempo | <http://localhost:3200> | 3.1.2 |
+| OpenTelemetry Collector (contrib) | `localhost:4317`, `localhost:4318` | 0.166.0 |
 
 Every port is bound to `127.0.0.1` only. Change the Grafana password with
 `GRAFANA_ADMIN_PASSWORD=... make stack-up`. Configuration lives in

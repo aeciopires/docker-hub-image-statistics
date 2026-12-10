@@ -100,7 +100,7 @@ helm test dhis -n dhis   # runs the image's own "healthcheck" command against /r
 
 ## Maintainers
 
-| Name | Email | Url |
+| Name | Email | URL |
 | ---- | ------ | --- |
 | Aecio Pires |  | <https://github.com/aeciopires> |
 
