@@ -3,8 +3,8 @@ name: docker-hub-image-statistics
 description: Collects and displays pull statistics (total, 1d, 7d, 30d and hourly) of public Docker Hub images, with Prometheus metrics, OpenTelemetry traces and JSON logs.
 type: application
 # version and appVersion are synchronized from the repository VERSION file (make version-sync).
-version: 1.0.1
-appVersion: "1.0.1"
+version: 1.1.0
+appVersion: "1.1.0"
 kubeVersion: ">=1.30.0-0"
 home: https://github.com/aeciopires/docker-hub-image-statistics
 sources:
