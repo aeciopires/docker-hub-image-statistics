@@ -9,11 +9,26 @@ binary, the Docker image and the Helm chart (`make version-sync`).
 
 <!-- TOC -->
 - [Changelog](#changelog)
+  - [\[Unreleased\]](#unreleased)
+    - [Added](#added)
   - [\[1.0.1\] - 2026-12-10](#101---2026-12-10)
     - [Changed](#changed)
   - [\[1.0.0\] - 2026-11-17](#100---2026-11-17)
-    - [Added](#added)
+    - [Added](#added-1)
 <!-- TOC -->
+
+## [Unreleased]
+
+### Added
+
+- Web UI: automatic refresh when a collection brings new data. The UI watches
+  `status.last_success` in `/api/v1/summary` and reloads the summary, the images
+  table and the open hourly chart (keeping sort, search and selection) as soon as
+  it changes, including collections outside the schedule (start-up, configuration
+  reload). It polls every 5 s while a collection is running or overdue, wakes up
+  right after `next_run`, and pauses while the browser tab is hidden. This replaces
+  the single reload 15 s after `next_run`, which showed stale data when the
+  collection took longer.
 
 ## [1.0.1] - 2026-12-10
 
