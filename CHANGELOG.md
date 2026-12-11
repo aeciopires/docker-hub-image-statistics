@@ -9,13 +9,13 @@ binary, the Docker image and the Helm chart (`make version-sync`).
 
 <!-- TOC -->
 - [Changelog](#changelog)
-  - [Unreleased](#unreleased)
+  - [\[1.0.1\] - 2026-12-10](#101---2026-12-10)
     - [Changed](#changed)
   - [\[1.0.0\] - 2026-11-17](#100---2026-11-17)
     - [Added](#added)
 <!-- TOC -->
 
-## [Unreleased]
+## [1.0.1] - 2026-12-10
 
 ### Changed
 
