@@ -6,7 +6,11 @@
   const THEME_KEY = "dhis-theme";
   const DOCKER_HUB = "https://hub.docker.com";
   const SVG_NS = "http://www.w3.org/2000/svg";
+  // The UI polls /api/v1/summary and reloads everything when a new collection
+  // finished (status.last_success changed). It polls slowly while waiting for
+  // the next collection and quickly while one is running or overdue.
   const STATUS_POLL_MS = 60_000;
+  const STATUS_POLL_FAST_MS = 5_000;
 
   const $ = (sel) => document.querySelector(sel);
   const $$ = (sel) => Array.from(document.querySelectorAll(sel));
@@ -23,7 +27,9 @@
     selected: null,
     range: "24h",
     nextRun: null,
-    refreshedAfterNextRun: false,
+    collecting: false,
+    dataVersion: null, // status.last_success of the data on screen
+    pollTimer: null,
   };
 
   // ---------- Theme ----------
@@ -124,9 +130,8 @@
     $("#last-update").textContent = formatDate(st.last_success);
     $("#interval").textContent = formatInterval(st.interval);
 
-    const next = parseTime(st.next_run);
-    if (!state.nextRun || (next && next.getTime() !== state.nextRun.getTime())) state.refreshedAfterNextRun = false;
-    state.nextRun = next;
+    state.nextRun = parseTime(st.next_run);
+    state.collecting = Boolean(st.collecting);
     $("#next-update").textContent = st.collecting ? "collecting now…" : formatDate(st.next_run);
     tickCountdown();
 
@@ -145,11 +150,6 @@
     if (!state.nextRun) { node.textContent = ""; return; }
     const remaining = state.nextRun.getTime() - Date.now();
     node.textContent = formatCountdown(remaining);
-    // Shortly after the scheduled run, reload once to show the new data.
-    if (remaining < -15_000 && !state.refreshedAfterNextRun) {
-      state.refreshedAfterNextRun = true;
-      refreshAll();
-    }
   }
 
   // ---------- Images table ----------
@@ -189,17 +189,57 @@
     renderImages();
   }
 
+  // loadSummary renders the summary and returns status.last_success, which
+  // changes every time a collection stores new snapshots.
   async function loadSummary() {
-    renderSummary(await getJSON("api/v1/summary"));
+    const data = await getJSON("api/v1/summary");
+    renderSummary(data);
+    return (data.status && data.status.last_success) || "";
   }
 
   async function refreshAll() {
     try {
-      await Promise.all([loadSummary(), loadImages()]);
+      const [version] = await Promise.all([loadSummary(), loadImages()]);
       if (state.selected) await loadHistory();
+      state.dataVersion = version;
     } catch (e) {
       snackbar(`Could not load data: ${e.message}`);
     }
+  }
+
+  // ---------- Auto refresh ----------
+  // pollDelay polls fast while a collection runs or is overdue, and wakes up
+  // right after the next scheduled collection otherwise.
+  function pollDelay() {
+    if (state.collecting) return STATUS_POLL_FAST_MS;
+    if (!state.nextRun) return STATUS_POLL_MS;
+    const untilNext = state.nextRun.getTime() - Date.now();
+    if (untilNext <= 0) return STATUS_POLL_FAST_MS;
+    return Math.min(STATUS_POLL_MS, untilNext + 2_000);
+  }
+
+  function schedulePoll(delay = pollDelay()) {
+    clearTimeout(state.pollTimer);
+    state.pollTimer = setTimeout(poll, delay);
+  }
+
+  async function poll() {
+    if (document.hidden) return; // resumed by visibilitychange
+    try {
+      const version = await loadSummary();
+      if (state.dataVersion !== null && version !== state.dataVersion) {
+        await loadImages();
+        if (state.selected) await loadHistory();
+        state.dataVersion = version;
+        snackbar("Statistics updated with the latest collection.");
+      } else if (state.dataVersion === null) {
+        // The first load failed: try to load everything again.
+        await refreshAll();
+      }
+    } catch (e) {
+      // Keep polling: the server may be restarting.
+    }
+    schedulePoll();
   }
 
   // ---------- Detail: hourly statistics ----------
@@ -317,9 +357,11 @@
       $$("#images tr").forEach((r) => r.classList.remove("selected"));
     });
 
-    refreshAll();
+    refreshAll().finally(() => schedulePoll());
     setInterval(tickCountdown, 1000);
-    setInterval(() => loadSummary().catch(() => {}), STATUS_POLL_MS);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) schedulePoll(0);
+    });
   }
 
   document.addEventListener("DOMContentLoaded", init);

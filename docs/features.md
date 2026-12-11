@@ -97,6 +97,16 @@ The collector runs once at startup (`collector.run_on_start`) and then every
 - **Next update**: when the next collection is due, with a live countdown;
 - **Interval**: the configured interval.
 
+The page **refreshes itself** when a collection brings new data, so it can be
+left open (for example on a wall screen) without pressing F5. Like a train
+station panel that changes when the next train arrives, the UI checks
+`/api/v1/summary` every minute (and right after the scheduled time); when
+`status.last_success` changes it reloads the summary, the images table and the
+open hourly chart, keeping the sort, search and selected image, and shows a
+short "Statistics updated" message. While a collection is running or overdue it
+checks every 5 seconds, and it stops checking while the browser tab is hidden
+(it checks again as soon as the tab is visible).
+
 The same values are available in `/api/v1/status` and as the metrics
 `dhis_last_collection_success_timestamp_seconds` and
 `dhis_next_collection_timestamp_seconds`.
