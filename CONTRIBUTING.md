@@ -4,19 +4,20 @@ Thank you for helping! This guide explains how to propose changes and how
 releases are made.
 
 <!-- TOC -->
-- [Code of conduct](#code-of-conduct)
-- [Getting started](#getting-started)
-- [Making a change](#making-a-change)
-- [Coding guidelines](#coding-guidelines)
-  - [Go](#go)
-  - [Tests](#tests)
-  - [Web UI](#web-ui)
-  - [Helm chart](#helm-chart)
-  - [Documentation](#documentation)
-- [Commit messages](#commit-messages)
-- [Pull request checklist](#pull-request-checklist)
-- [Releasing](#releasing)
-- [Reporting security issues](#reporting-security-issues)
+- [Contributing](#contributing)
+  - [Code of conduct](#code-of-conduct)
+  - [Getting started](#getting-started)
+  - [Making a change](#making-a-change)
+  - [Coding guidelines](#coding-guidelines)
+    - [Go](#go)
+    - [Tests](#tests)
+    - [Web UI](#web-ui)
+    - [Helm chart](#helm-chart)
+    - [Documentation](#documentation)
+  - [Commit messages](#commit-messages)
+  - [Pull request checklist](#pull-request-checklist)
+  - [Releasing](#releasing)
+  - [Reporting security issues](#reporting-security-issues)
 <!-- TOC -->
 
 ## Code of conduct
@@ -120,7 +121,7 @@ The [`VERSION`](VERSION) file is the single source of truth (Semantic Versioning
    `## [1.1.0] - YYYY-MM-DD` section and update the comparison links.
 3. `make version-check` (also part of `make check`): fails if `Chart.yaml`, `CHANGELOG.md` or the sample JSON of `docs/api.md` and `docs/observability.md` are not at the new version.
 4. `make check docker-build docker-scan`.
-5. Commit, tag and push: `git tag v1.1.0 && git push --tags`.
+5. Commit, tag and push: `git tag 1.1.0 && git push --tags`.
 6. `make docker-push` (multi-arch, tags `1.1.0` and `latest`) and `make helm-package`.
 
 ## Reporting security issues

@@ -9,7 +9,7 @@ binary, the Docker image and the Helm chart (`make version-sync`).
 
 <!-- TOC -->
 - [Changelog](#changelog)
-  - [\[Unreleased\]](#unreleased)
+  - [\[1.1.0\] - 2026-12-11](#110---2026-12-11)
     - [Added](#added)
   - [\[1.0.1\] - 2026-12-10](#101---2026-12-10)
     - [Changed](#changed)
@@ -17,7 +17,7 @@ binary, the Docker image and the Helm chart (`make version-sync`).
     - [Added](#added-1)
 <!-- TOC -->
 
-## [Unreleased]
+## [1.1.0] - 2026-12-11
 
 ### Added
 

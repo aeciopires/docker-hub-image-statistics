@@ -136,7 +136,7 @@ time() - dhis_last_collection_success_timestamp_seconds > 3 * 3600
   metadata.
 
 ```json
-{"time":"2026-11-17T11:00:42Z","level":"INFO","msg":"collection finished","service":"docker-hub-image-statistics","version":"1.0.1","images":101,"duration":"2.17s","errors":false}
+{"time":"2026-11-17T11:00:42Z","level":"INFO","msg":"collection finished","service":"docker-hub-image-statistics","version":"1.1.0","images":101,"duration":"2.17s","errors":false}
 ```
 
 ## Traces
