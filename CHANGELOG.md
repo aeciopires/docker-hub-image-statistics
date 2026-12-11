@@ -9,9 +9,31 @@ binary, the Docker image and the Helm chart (`make version-sync`).
 
 <!-- TOC -->
 - [Changelog](#changelog)
+  - [\[1.0.1\] - 2026-12-10](#101---2026-12-10)
+    - [Changed](#changed)
   - [\[1.0.0\] - 2026-11-17](#100---2026-11-17)
     - [Added](#added)
 <!-- TOC -->
+
+## [1.0.1] - 2026-12-10
+
+### Changed
+
+- Version: `make set-version NEW_VERSION=X.Y.Z`; the Makefile validates `VERSION` through
+  `scripts/version-sync.sh --get` (a missing or invalid file stops `make`); `make version-sync`/`version-check`
+  also cover the sample JSON of `docs/api.md` and `docs/observability.md`.
+- `make test-race` and `make coverage` (part of `make check`) run without `-race` (with a warning) when there is no C compiler, instead of failing with
+  "go: -race requires cgo".
+- Go 1.27.4 -> 1.27.5 (`go.mod`, `.mise.toml` and the `golang:1.27.5-trixie` builder image, pinned by digest).
+  The `distroless/static-debian13:nonroot` runtime digest was refreshed.
+- Go modules updated (OpenTelemetry 1.48.0, `otelhttp` 0.73.0, `otlploghttp` 0.24.0,
+  `fsnotify` 1.10.1, `go-toml/v2` 2.4.3, among others). The `semconv` import moved from
+  v1.43.0 to v1.45.0, the schema used by the OpenTelemetry SDK 1.48.0. The old import
+  makes `resource.Merge` fail with "conflicting Schema URL".
+- Observability stack: Grafana 13.4.0, Loki 3.7.11, Tempo 3.1.2 and OpenTelemetry
+  Collector 0.166.0.
+- Tools in `.mise.toml`: golangci-lint 2.16.0, govulncheck 1.10.0, Trivy 0.77.0,
+  Helm 4.3.3, helm-docs 1.15.1, hadolint 2.16.1 and kubectl 1.37.4.
 
 ## [1.0.0] - 2026-11-17
 

@@ -10,9 +10,9 @@ dockerhub:
   namespaces:
     - aeciopires
   # Explicit images ("namespace/name", or "name" for official images).
-  repositories:
-    - grafana/grafana
-    - prom/prometheus
+  repositories: []
+    #- grafana/grafana
+    #- prom/prometheus
   exclude: []
 collector:
   interval: 1h

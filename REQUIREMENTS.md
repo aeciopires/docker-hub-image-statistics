@@ -84,22 +84,22 @@ published):
 
 | Tool | Version | Purpose |
 | --- | --- | --- |
-| Go | 1.27.4 | Build and test |
-| golangci-lint | 2.15.0 | Lint (`make lint`) |
-| govulncheck | 1.9.0 | Go vulnerability database (`make vuln`) |
-| trivy | 0.76.2 | Image, filesystem and IaC scanning |
-| Helm | 4.3.2 | Chart (Helm 4 is required; Helm 3 is not supported) |
-| helm-docs | 1.14.2 | Chart README |
+| Go | 1.27.5 | Build and test |
+| golangci-lint | 2.16.0 | Lint (`make lint`) |
+| govulncheck | 1.10.0 | Go vulnerability database (`make vuln`) |
+| trivy | 0.77.0 | Image, filesystem and IaC scanning |
+| Helm | 4.3.3 | Chart (Helm 4 is required; Helm 3 is not supported) |
+| helm-docs | 1.15.1 | Chart README |
 | kubeconform | 0.8.0 | Kubernetes manifest validation |
-| hadolint | 2.15.1 | Dockerfile lint |
+| hadolint | 2.16.1 | Dockerfile lint |
 | kind | 0.33.0 | Local Kubernetes cluster (`make kind-up`) |
-| kubectl | 1.37.2 | Kubernetes CLI for the kind targets |
+| kubectl | 1.37.4 | Kubernetes CLI for the kind targets |
 
 Container images used by the project (pulled automatically by Docker):
-`golang:1.27.4-trixie`, `gcr.io/distroless/static-debian13:nonroot`,
-`grafana/grafana:13.3.1`, `grafana/loki:3.7.10`, `grafana/tempo:3.1.1`,
+`golang:1.27.5-trixie`, `gcr.io/distroless/static-debian13:nonroot`,
+`grafana/grafana:13.4.0`, `grafana/loki:3.7.11`, `grafana/tempo:3.1.2`,
 `prom/prometheus:v3.16.0`, `jaegertracing/jaeger:2.23.0`,
-`otel/opentelemetry-collector-contrib:0.165.0`, `minlag/mermaid-cli:12.0.1`,
+`otel/opentelemetry-collector-contrib:0.166.0`, `minlag/mermaid-cli:12.0.1`,
 `kindest/node:v1.37.0`.
 
 ## 4. Verify

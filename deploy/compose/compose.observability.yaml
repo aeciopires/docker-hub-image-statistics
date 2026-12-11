@@ -19,7 +19,7 @@ services:
         condition: service_started
 
   otel-collector:
-    image: otel/opentelemetry-collector-contrib:${OTEL_COLLECTOR_VERSION:-0.165.0}
+    image: otel/opentelemetry-collector-contrib:${OTEL_COLLECTOR_VERSION:-0.166.0}
     container_name: dhis-otel-collector
     restart: unless-stopped
     command: ["--config=/etc/otelcol/config.yaml"]
@@ -52,7 +52,7 @@ services:
     security_opt: ["no-new-privileges:true"]
 
   loki:
-    image: grafana/loki:${LOKI_VERSION:-3.7.10}
+    image: grafana/loki:${LOKI_VERSION:-3.7.11}
     container_name: dhis-loki
     restart: unless-stopped
     command: ["-config.file=/etc/loki/config.yaml"]
@@ -65,7 +65,7 @@ services:
     security_opt: ["no-new-privileges:true"]
 
   tempo:
-    image: grafana/tempo:${TEMPO_VERSION:-3.1.1}
+    image: grafana/tempo:${TEMPO_VERSION:-3.1.2}
     container_name: dhis-tempo
     restart: unless-stopped
     command: ["-config.file=/etc/tempo/config.yaml"]
@@ -87,7 +87,7 @@ services:
     security_opt: ["no-new-privileges:true"]
 
   grafana:
-    image: grafana/grafana:${GRAFANA_VERSION:-13.3.1}
+    image: grafana/grafana:${GRAFANA_VERSION:-13.4.0}
     container_name: dhis-grafana
     restart: unless-stopped
     environment:

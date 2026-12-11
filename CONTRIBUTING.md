@@ -70,7 +70,7 @@ flowchart LR
 
 - `make coverage` enforces **at least 90%** total coverage.
 - Prefer table-driven tests, `httptest` servers and injected clocks over sleeps.
-- Run `make test-race` for concurrent code.
+- Run `make test-race` for concurrent code (the race detector needs a C compiler such as gcc; without one the tests run without it and a warning is shown).
 
 ### Web UI
 
@@ -115,10 +115,10 @@ to a MAJOR release.
 
 The [`VERSION`](VERSION) file is the single source of truth (Semantic Versioning).
 
-1. Update `VERSION` (for example `1.1.0`).
+1. `make set-version NEW_VERSION=1.1.0` (validates the version, writes `VERSION` and runs `make version-sync`).
 2. Move the `Unreleased` entries of [CHANGELOG.md](CHANGELOG.md) to a new
    `## [1.1.0] - YYYY-MM-DD` section and update the comparison links.
-3. `make version-sync` (updates `Chart.yaml` `version`/`appVersion` and the chart README).
+3. `make version-check` (also part of `make check`): fails if `Chart.yaml`, `CHANGELOG.md` or the sample JSON of `docs/api.md` and `docs/observability.md` are not at the new version.
 4. `make check docker-build docker-scan`.
 5. Commit, tag and push: `git tag v1.1.0 && git push --tags`.
 6. `make docker-push` (multi-arch, tags `1.1.0` and `latest`) and `make helm-package`.
